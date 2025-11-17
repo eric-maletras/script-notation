@@ -1,0 +1,70 @@
+# Script d'évaluation automatique - Devoir HTML5/CSS
+
+## Installation
+```bash
+# Aucune dépendance externe requise (Python standard library uniquement)
+python --version  # Nécessite Python 3.6+
+```
+
+## Utilisation
+
+### Évaluer un seul devoir
+```bash
+python evaluate_devoir.py MARTIN_Jean_Devoir_HTML_CSS.zip
+```
+
+### Évaluer tous les devoirs d'un dossier
+```bash
+python evaluate_devoir.py ./devoirs_rendus/
+```
+
+## Résultats
+
+Le script génère pour chaque devoir :
+- `rapport_NOM_Prenom_Devoir_HTML_CSS.txt` : Rapport détaillé lisible
+- `rapport_NOM_Prenom_Devoir_HTML_CSS.json` : Données structurées pour import
+
+## Critères évalués
+
+✅ **Structure HTML5** : DOCTYPE, meta, title, liens CSS
+✅ **Balises sémantiques** : header, nav, main, aside, footer, figure
+✅ **Navigation** : Menu avec liste et liens
+✅ **Tableaux** : Structure thead/tbody/tfoot, fusion de colonnes
+✅ **Éléments interactifs** : details/summary pour actualités
+✅ **Liens** : Protocoles spéciaux (tel:, mailto:), attributs de sécurité
+✅ **Validation** : Balises fermées, attributs obligatoires
+
+❌ **Pénalités** : Styles inline, balise <style>, erreurs HTML, fichiers manquants
+
+## Exemple de rapport
+```
+======================================================================
+RAPPORT D'ÉVALUATION - DEVOIR HTML5/CSS
+======================================================================
+
+Étudiant: MARTIN Jean
+Score: 16.5/20
+
+PAGE 1: 8.2/10
+  ✅ Structure HTML5 complète
+  ✅ Navigation fonctionnelle
+  ⚠️ Seulement 1 actualité dépliable sur 2
+
+PAGE 2: 8.3/10
+  ✅ Tableau bien structuré
+  ✅ 6 clubs présents
+  ❌ Fusion de colonnes manquante dans tfoot
+
+PÉNALITÉS: -0 points
+```
+
+## Limitations
+
+- Le script vérifie la **présence** des éléments, pas leur qualité visuelle
+- L'évaluation CSS est limitée (présence de sélecteurs)
+- Les liens ne sont pas testés (vérification syntaxique seulement)
+- Le contenu textuel est vérifié par mots-clés
+
+## Personnalisation
+
+Modifiez les fonctions `evaluate_page1()` et `evaluate_page2()` pour ajuster les critères.
